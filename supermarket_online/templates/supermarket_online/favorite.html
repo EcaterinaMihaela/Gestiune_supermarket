@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Favoritele mele | FreshMarket
+{% endblock %}
+
+{% block meta_description %}
+Produsele tale favorite din magazinul FreshMarket.
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'supermarket_online/css/favorite.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<header class="site-header">
+    <a href="{% url 'lista_produse' %}" class="logo">
+        🥬 FreshMarket
+    </a>
+
+    <nav class="main-nav">
+        <a href="{% url 'lista_produse' %}">Magazin</a>
+        <a href="{% url 'despre_noi' %}">Despre noi</a>
+        <a href="{% url 'contul_meu' %}">Contul meu</a>
+        <a href="{% url 'lista_favorite' %}">♥ Favoritele mele</a>
+        <a href="{% url 'vizualizare_cos' %}">🛒 Coșul meu</a>
+    </nav>
+</header>
+
+<main class="favorites-page">
+    <section class="catalog">
+
+        <div class="section-title">
+            <p class="hero-label">FreshMarket</p>
+            <h1>♥ Produsele mele favorite</h1>
+            <p>Aici găsești produsele pe care le-ai salvat.</p>
+        </div>
+
+        <div class="products">
+
+            {% for produs in produse %}
+
+            <article class="product-card">
+
+                <a href="{% url 'detalii_produs' produs.pk %}" class="product-image-link">
+
+                    <div class="product-image-container">
+
+                        {% if produs.imagine_produs and produs.imagine_produs.imagine %}
+                        <img class="product-image" src="{{ produs.imagine_produs.imagine.url }}"
+                            alt="{{ produs.denumire }}" loading="lazy">
+                        {% else %}
+                        <div class="product-icon">🛒</div>
+                        {% endif %}
+
+                    </div>
+                </a>
+
+                <span class="tag">
+                    {{ produs.id_categorie.denumire|default:"Produs alimentar" }}
+                </span>
+
+                <h3 class="product-name">
+                    {{ produs.denumire }}
+                </h3>
+
+                <p class="description">
+                    {{ produs.descriere|default:"Descoperă mai multe detalii despre acest produs." }}
+                </p>
+
+                <div class="product-price">
+
+                    {% if produs.pret_final != None %}
+
+                    {% if produs.are_promotie %}
+                    <span class="old-price">
+                        {{ produs.pret_initial|floatformat:2 }} lei
+                    </span>
+                    {% endif %}
+
+                    <div class="current-price">
+                        {{ produs.pret_final|floatformat:2 }} lei
+                    </div>
+
+                    {% else %}
+                    <div class="price-unavailable">
+                        Preț indisponibil
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="product-actions">
+
+                    <a href="{% url 'detalii_produs' produs.pk %}" class="details-button">
+                        Vezi detalii
+                    </a>
+
+                    <form method="post" action="{% url 'toggle_favorite' produs.pk %}" class="favorite-form">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                        <button type="submit" class="favorite-button is-favorite" title="Elimină din favorite"
+                            aria-label="Elimină din favorite">
+                            ♥
+                        </button>
+
+                    </form>
+
+                    <!-- BUTON ADAUGA IN COS -->
+                    {% if produs.stoc > 0 and produs.pret_final != None %}
+                    <form method="post" action="{% url 'adauga_in_cos' produs.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="cantitate" value="1">
+                        <button type="submit" class="cart-button">
+                            🛒 Adaugă în coș
+                        </button>
+                    </form>
+                    {% else %}
+                    <button type="button" class="cart-button disabled-button" disabled>
+                        Indisponibil
+                    </button>
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="favorite-empty">
+                <h3>Nu ai încă produse favorite.</h3>
+                <p>Explorează magazinul și apasă pe inimioara produselor care îți plac.</p>
+                <a href="{% url 'lista_produse' %}" class="details-button">
+                    Explorează produsele
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+</main>
+
+<footer class="site-footer">
+    © 2026 FreshMarket · Supermarketul tău online
+</footer>
+
+{% endblock %}

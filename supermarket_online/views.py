@@ -205,12 +205,23 @@ def lista_produse(request):
         .order_by('id_categorie__denumire')
     )
 
+    # Preluăm ID-urile produselor favorite din sesiune.
+    favorite_ids = request.session.get('favorite', [])
+
+    # Ne asigurăm că sunt numere întregi.
+    favorite_ids = set(
+        int(id_produs)
+        for id_produs in favorite_ids
+        if str(id_produs).isdigit()
+    )
+
     return render(
         request,
         'supermarket_online/produse.html',
         {
             'produse': produse,
             'categorii': categorii,
+            'favorite_ids': favorite_ids,
         }
     )
 
@@ -797,6 +808,103 @@ def confirmare_comanda(request, id_comanda):
             'plata': plata,
         }
     )
+
+#fctie pt butonul de favorite din produse.html
+@require_POST
+def toggle_favorite(request, produs_id):
+    produs = get_object_or_404(Produse, pk=produs_id)
+
+    favorite = request.session.get('favorite', [])
+
+    # Eliminăm eventualele duplicate.
+    favorite = list(dict.fromkeys(
+        int(id_produs)
+        for id_produs in favorite
+        if str(id_produs).isdigit()
+    ))
+
+    if produs_id in favorite:
+        favorite.remove(produs_id)
+        messages.success(
+            request,
+            f'{produs.denumire} a fost eliminat din favorite.'
+        )
+    else:
+        favorite.append(produs_id)
+        messages.success(
+            request,
+            f'{produs.denumire} a fost adăugat la favorite!'
+        )
+
+    request.session['favorite'] = favorite
+    request.session.modified = True
+
+    # Revenim la pagina de pe care a fost apăsat butonul.
+    next_url = request.POST.get('next')
+
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()}
+    ):
+        return redirect(next_url)
+
+    return redirect('lista_produse')
+
+
+#pagina de favorite
+def lista_favorite(request):
+    favorite_ids = request.session.get('favorite', [])
+
+    favorite_ids = [
+        int(id_produs)
+        for id_produs in favorite_ids
+        if str(id_produs).isdigit()
+    ]
+
+    produse_din_baza = Produse.objects.filter(
+        pk__in=favorite_ids
+    ).select_related(
+        'id_categorie',
+        'id_raion'
+    )
+
+    produse_dict = {
+        produs.pk: produs
+        for produs in produse_din_baza
+    }
+
+    # Păstrăm ordinea în care produsele au fost favorite.
+    produse = [
+        produse_dict[id_produs]
+        for id_produs in favorite_ids
+        if id_produs in produse_dict
+    ]
+
+    for produs in produse:
+        detalii = obtine_detalii_pret(produs.pk)
+
+        produs.pret_initial = detalii['pret_initial']
+        produs.pret_final = detalii['pret_final']
+        produs.procent_reducere = detalii['procent_reducere']
+        produs.are_promotie = detalii['are_promotie']
+
+        try:
+            produs.imagine_url = produs.imagine_produs.imagine.url
+        except Exception:
+            produs.imagine_url = None
+
+    return render(
+        request,
+        'supermarket_online/favorite.html',
+        {'produse': produse}
+    )
+
+
+
+
+#seo:
 
 def robots_txt(request):
     continut = f"""User-agent: *

@@ -960,3 +960,55 @@ body {
         height: 210px;
     }
 }
+
+/* =====================================
+   BUTON FAVORITE
+===================================== */
+
+.product-card .product-actions > form.favorite-form {
+    width: 42px !important;
+    min-width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    flex: 0 0 42px;
+    background: transparent;
+    border: none;
+}
+
+.product-card .product-actions .favorite-button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+    color: #e53950;
+    border: 1px solid #e53950;
+    border-radius: 50%;
+
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.product-card .product-actions .favorite-button:hover {
+    background: #fff0f2;
+    color: #c62845;
+    border-color: #c62845;
+    transform: scale(1.1);
+}
+
+.product-card .product-actions .favorite-button.is-favorite {
+    background: #fff0f2;
+    color: #e53950;
+    border-color: #e53950;
+}

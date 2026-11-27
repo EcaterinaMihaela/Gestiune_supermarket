@@ -1,0 +1,291 @@
+/* RESETARE SPATIERE PAGINA */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+/* PAGINA FAVORITE */
+
+.favorites-page {
+    padding: 50px 7%;
+    min-height: 60vh;
+}
+
+.favorites-page .catalog {
+    width: 100%;
+}
+
+.favorites-page .section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.favorites-page .section-title h1 {
+    color: #244b35;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.favorites-page .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* CARD PRODUS */
+
+.favorites-page .product-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favorites-page .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.favorites-page .product-image-link {
+    display: block;
+    text-decoration: none;
+}
+
+.favorites-page .product-image-container {
+    width: 100%;
+    height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.favorites-page .product-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.favorites-page .product-icon {
+    font-size: 65px;
+}
+
+.favorites-page .tag {
+    display: inline-block;
+    color: #477451;
+    background: #edf5ed;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+    width: fit-content;
+}
+
+.favorites-page .product-name {
+    color: #244b35;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.favorites-page .description {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.favorites-page .product-price {
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+.favorites-page .old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.favorites-page .current-price {
+    color: #244b35;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.favorites-page .price-unavailable {
+    color: #999;
+    font-size: 14px;
+}
+
+/* ACTIUNI PRODUS */
+
+.favorites-page .product-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.favorites-page .details-button {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #244b35;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.favorites-page .details-button:hover {
+    background: #376849;
+}
+
+/* BUTON FAVORITE */
+
+.favorite-form {
+    display: inline-flex;
+    align-items: center;
+}
+
+.favorite-button {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    background: white;
+    color: #777;
+    font-size: 25px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-button:hover {
+    color: #e53950;
+    border-color: #e53950;
+    transform: scale(1.08);
+}
+
+.favorite-button.is-favorite {
+    color: #e53950;
+    border-color: #e53950;
+    background: #fff0f2;
+}
+
+/* LISTA FAVORITELOR GOALA */
+
+.favorite-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+    grid-column: 1 / -1;
+}
+
+.favorite-empty h3 {
+    color: #244b35;
+    margin-bottom: 12px;
+}
+
+.favorite-empty p {
+    margin-bottom: 20px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .favorites-page {
+        padding: 30px 5%;
+    }
+
+    .favorites-page .section-title h1 {
+        font-size: 26px;
+    }
+
+    .favorites-page .products {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* STIL GENERAL */
+
+.favorites-page {
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* HEADER */
+
+/* HEADER */
+
+.site-header {
+    width: 100%;
+    box-sizing: border-box;
+    background: #244b35;
+    color: white;
+    padding: 18px 7%;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: #c8e6c9;
+}
+
+/* FOOTER */
+
+/* FOOTER */
+
+.site-footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #244b35;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin: 0;
+}
+
+/* RESPONSIVE HEADER */
+
+@media (max-width: 700px) {
+    .site-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+}

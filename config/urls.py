@@ -22,6 +22,8 @@ urlpatterns = [
         {'sitemaps': sitemaps},
         name='django.contrib.sitemaps.views.sitemap'
     ),
+    path('favorite/', views.lista_favorite, name='lista_favorite'),
+    path('favorite/toggle/<int:produs_id>/', views.toggle_favorite, name='toggle_favorite'),
     path('admin/', admin.site.urls),
 
     path('produse/', views.lista_produse, name='lista_produse'),

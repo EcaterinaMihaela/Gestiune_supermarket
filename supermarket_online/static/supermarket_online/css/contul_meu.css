@@ -12,7 +12,7 @@ body {
 }
 
 .site-header {
-    background: #267a3d;
+    background: #244b35;
     color: white;
     padding: 18px 7%;
     display: flex;
@@ -65,7 +65,7 @@ body {
 .avatar {
     width: 65px;
     height: 65px;
-    background: #267a3d;
+    background: #244b35;
     color: white;
     border-radius: 50%;
     display: flex;
@@ -114,14 +114,14 @@ body {
 
 .form-control:focus {
     outline: none;
-    border-color: #267a3d;
+    border-color: #244b35;
     box-shadow: 0 0 0 2px rgba(38, 122, 61, 0.12);
 }
 
 button {
     width: 100%;
     padding: 13px;
-    background: #267a3d;
+    background: #244b35;
     color: white;
     border: none;
     border-radius: 7px;

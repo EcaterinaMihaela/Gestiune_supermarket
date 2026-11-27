@@ -42,6 +42,7 @@ cumpărăturile online.
         {% endif %}
 
         <a href="{% url 'contul_meu' %}">Contul meu</a>
+        <a href="{% url 'lista_favorite' %}">♥ Favoritele mele</a>
 
         {% if user.is_staff %}
         <a href="/admin/">Administrare</a>
@@ -201,11 +202,34 @@ cumpărăturile online.
                 </div>
 
                 <div class="product-actions">
+                    <!-- BUTON FAVORITE -->
 
+                    <form method="post" action="{% url 'toggle_favorite' produs.pk %}" class="favorite-form">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                        <button type="submit"
+                            class="favorite-button {% if produs.pk in favorite_ids %}is-favorite{% endif %}"
+                            title="{% if produs.pk in favorite_ids %}Elimină din favorite{% else %}Adaugă la favorite{% endif %}"
+                            aria-label="{% if produs.pk in favorite_ids %}Elimină din favorite{% else %}Adaugă la favorite{% endif %}">
+
+                            {% if produs.pk in favorite_ids %}
+                            ♥
+                            {% else %}
+                            ♡
+                            {% endif %}
+
+                        </button>
+                    </form>
+
+                    <!-- BUTON DETALII -->
                     <a href="{% url 'detalii_produs' produs.pk %}" class="details-button">
                         Vezi detalii
                     </a>
 
+                    <!-- BUTON ADAUGA IN COS -->
                     {% if produs.stoc > 0 and produs.pret_final != None %}
                     <form method="post" action="{% url 'adauga_in_cos' produs.pk %}">
                         {% csrf_token %}
