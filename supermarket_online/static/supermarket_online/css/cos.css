@@ -1,8 +1,9 @@
 
-* {
+html,
+body {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    width: 100%;
 }
 
 :root {
@@ -15,46 +16,6 @@
     --background: #f6f8f4;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
-    color: var(--text);
-    line-height: 1.6;
-}
-
-/* NAVBAR - identic cu produse.css */
-.site-header {
-    background: #fff;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 0 2px 12px #00000008;
-}
-
-.logo {
-    color: var(--green);
-    font-size: 25px;
-    font-weight: bold;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.navigation {
-    display: flex;
-    gap: 24px;
-}
-
-.navigation a {
-    text-decoration: none;
-    color: #435047;
-    font-size: 14px;
-}
-
-.navigation a:hover {
-    color: var(--green);
-}
 
 /* PAGINA COȘULUI */
 .cart-page {
@@ -240,7 +201,7 @@ body {
     padding: 10px 14px;
     border: none;
     border-radius: 10px;
-    background: var(--green);
+    background: #244b35;
     color: #fff;
     font-size: 13px;
     font-weight: bold;
@@ -356,15 +317,7 @@ body {
     margin-top: 18px;
 }
 
-/* FOOTER */
-.site-footer {
-    text-align: center;
-    padding: 25px;
-    color: var(--muted);
-    background: #fff;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-}
+
 
 /* TABLETE */
 @media (max-width: 1050px) {
@@ -392,15 +345,6 @@ body {
 
 /* TELEFOANE ȘI TABLETE MICI */
 @media (max-width: 750px) {
-    .site-header {
-        padding: 18px 5%;
-        flex-wrap: wrap;
-    }
-
-    .navigation {
-        gap: 16px;
-        flex-wrap: wrap;
-    }
 
     .cart-page {
         width: 92%;
@@ -457,8 +401,68 @@ body {
     .cart-summary {
         padding: 18px;
     }
+}
 
-    .navigation {
-        gap: 13px;
+/* header and footer */
+.site-header {
+    width: 100%;
+    box-sizing: border-box;
+    background: #244b35;
+    color: white;
+    padding: 18px 7%;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: #c8e6c9;
+}
+
+/* FOOTER */
+
+.site-footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: #244b35;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin: 0;
+}
+
+/* RESPONSIVE HEADER */
+
+@media (max-width: 700px) {
+    .site-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
     }
 }

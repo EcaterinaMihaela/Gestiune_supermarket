@@ -1,0 +1,375 @@
+/* =========================================
+   ISTORIC COMENZI - FRESHMARKET
+========================================= */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+.order-history-page {
+    min-height: 75vh;
+    padding: 55px 20px 80px;
+    background: #f6f8f4;
+}
+
+.order-history-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* TITLU PAGINA */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.hero-label {
+    color: #278348;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.section-title h1 {
+    color: #25392a;
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-title > p:last-child {
+    color: #748076;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* LISTA COMENZILOR */
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* CARD COMANDA */
+
+.order-card {
+    background: #ffffff;
+    border: 1px solid #e7ede5;
+    border-radius: 16px;
+    padding: 25px 28px;
+    box-shadow: 0 4px 15px rgba(37, 57, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(37, 57, 42, 0.09);
+}
+
+/* ANTET COMANDA */
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e7ede5;
+}
+
+.order-info h2 {
+    color: #25392a;
+    font-size: 21px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.order-date {
+    color: #748076;
+    font-size: 14px;
+}
+
+.order-date span {
+    margin-right: 5px;
+}
+
+.order-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.order-total span {
+    color: #748076;
+    font-size: 13px;
+}
+
+.order-total strong {
+    color: #278348;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* PRODUSE COMANDATE */
+
+.order-products {
+    padding: 22px 0;
+}
+
+.order-products h3 {
+    color: #25392a;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.order-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f3ee;
+}
+
+.order-product:last-child {
+    border-bottom: none;
+}
+
+.product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.product-name {
+    color: #25392a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.product-details {
+    color: #748076;
+    font-size: 13px;
+}
+
+.product-price {
+    color: #278348;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.empty-products {
+    color: #748076;
+    font-size: 14px;
+    padding: 10px 0;
+}
+
+/* SUBSOL CARD COMANDA */
+
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e7ede5;
+}
+
+.payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.payment-info strong {
+    color: #25392a;
+    font-size: 13px;
+}
+
+.payment-info span {
+    color: #748076;
+    font-size: 14px;
+}
+
+/* BUTON DETALII */
+
+.details-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    background: #278348;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.details-button:hover {
+    background: #1d6838;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* STARE FARA COMENZI */
+
+.empty-orders {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 55px 30px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #e7ede5;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(37, 57, 42, 0.05);
+}
+
+.empty-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.empty-orders h2 {
+    color: #25392a;
+    font-size: 23px;
+    font-weight: 750;
+    margin-bottom: 12px;
+}
+
+.empty-orders p {
+    color: #748076;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* RESPONSIVE - TABLETE */
+
+@media (max-width: 768px) {
+    .order-history-page {
+        padding: 40px 15px 60px;
+    }
+
+    .section-title h1 {
+        font-size: 28px;
+    }
+
+    .order-card {
+        padding: 20px;
+    }
+
+    .order-header {
+        align-items: flex-start;
+    }
+
+    .order-total strong {
+        font-size: 20px;
+    }
+}
+
+/* RESPONSIVE - TELEFOANE */
+
+@media (max-width: 520px) {
+    .section-title h1 {
+        font-size: 25px;
+    }
+
+    .section-title > p:last-child {
+        font-size: 14px;
+    }
+
+    .order-card {
+        padding: 17px;
+    }
+
+    .order-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .order-total {
+        align-items: flex-start;
+    }
+
+    .order-product {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .product-price {
+        text-align: left;
+    }
+
+    .order-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .details-button {
+        width: 100%;
+    }
+
+    .empty-orders {
+        padding: 40px 20px;
+    }
+
+    .empty-orders h2 {
+        font-size: 20px;
+    }
+}
+/* HEADER */
+
+/* HEADER */
+
+.site-header {
+    width: 100%;
+    box-sizing: border-box;
+    background: #244b35;
+    color: white;
+    padding: 18px 7%;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header .logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover {
+    color: #c8e6c9;
+}
+
+

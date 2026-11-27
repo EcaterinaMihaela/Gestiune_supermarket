@@ -15,6 +15,7 @@ from .forms import EditareContForm
 from django.db import transaction
 from supermarket_online.models import Clienti
 from django.http import HttpResponse
+from django.db.models import Prefetch
 
 from .models import Produse, ProduseFurnizori, ProdusePromotii
 from .forms import EditareContForm, FinalizareComandaForm
@@ -808,6 +809,49 @@ def confirmare_comanda(request, id_comanda):
             'plata': plata,
         }
     )
+
+
+@login_required
+def istoric_comenzi(request):
+    client = Clienti.objects.filter(
+        user=request.user
+    ).first()
+
+    if client is None:
+        comenzi = []
+    else:
+        comenzi = (
+            Comenzi.objects
+            .filter(id_client=client)
+            .order_by('-data_comanda', '-id_comanda')
+            .prefetch_related(
+                Prefetch(
+                    'produsecomenzi_set',
+                    queryset=ProduseComenzi.objects.select_related(
+                        'id_produs',
+                        'id_furnizor'
+                    ),
+                    to_attr='articole_istoric'
+                ),
+                Prefetch(
+                    'plati_set',
+                    queryset=Plati.objects.all(),
+                    to_attr='plati_istoric'
+                )
+            )
+        )
+
+    return render(
+        request,
+        'supermarket_online/istoric_comenzi.html',
+        {
+            'comenzi': comenzi,
+        }
+    )
+
+
+
+
 
 #fctie pt butonul de favorite din produse.html
 @require_POST

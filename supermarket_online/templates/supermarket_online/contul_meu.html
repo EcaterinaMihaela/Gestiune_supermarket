@@ -19,10 +19,16 @@ Gestionează informațiile personale și datele contului tău FreshMarket.
 {% block content %}
 
 <header class="site-header">
-    <a href="{% url 'lista_produse' %}" class="logo">FreshMarket</a>
-    <nav>
+    <a href="{% url 'lista_produse' %}" class="logo">
+        🥬 FreshMarket
+    </a>
+
+    <nav class="main-nav">
         <a href="{% url 'lista_produse' %}">Magazin</a>
-        <a href="{% url 'logout' %}">Deconectare</a>
+        <a href="{% url 'despre_noi' %}">Despre noi</a>
+        <a href="{% url 'contul_meu' %}">Contul meu</a>
+        <a href="{% url 'istoric_comenzi' %}">Istoricul comenzilor</a>
+        <a href="{% url 'lista_favorite' %}">Favoritele mele</a>
     </nav>
 </header>
 

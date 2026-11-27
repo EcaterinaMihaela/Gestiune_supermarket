@@ -51,6 +51,11 @@ urlpatterns = [
         views.elimina_din_cos,
         name='elimina_din_cos'
     ),
+    path(
+    'istoric-comenzi/',
+    views.istoric_comenzi,
+    name='istoric_comenzi'
+),
 
     path(
     "inregistrare/",

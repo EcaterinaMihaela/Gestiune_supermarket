@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Istoricul comenzilor | FreshMarket
+{% endblock %}
+
+{% block meta_description %}
+Consultă istoricul comenzilor tale plasate în magazinul online FreshMarket.
+{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'supermarket_online/css/istoric_comenzi.css' %}">
+<meta name="robots" content="noindex, follow">
+{% endblock %}
+
+{% block content %}
+<header class="site-header">
+    <a href="{% url 'lista_produse' %}" class="logo">
+        🥬 FreshMarket
+    </a>
+
+    <nav class="main-nav">
+        <a href="{% url 'lista_produse' %}">Magazin</a>
+        <a href="{% url 'despre_noi' %}">Despre noi</a>
+        <a href="{% url 'contul_meu' %}">Contul meu</a>
+        <a href="{% url 'lista_favorite' %}">Favoritele mele</a>
+        <a href="{% url 'vizualizare_cos' %}">Coșul meu</a>
+    </nav>
+</header>
+<main class="order-history-page">
+    <section class="order-history-container">
+
+        <header class="section-title">
+            <p class="hero-label">FreshMarket</p>
+            <h1>Istoricul comenzilor</h1>
+            <p>Aici poți consulta toate comenzile plasate în magazinul nostru.</p>
+        </header>
+
+        {% if comenzi %}
+
+            <div class="orders-list">
+
+                {% for comanda in comenzi %}
+
+                    <article class="order-card">
+
+                        <div class="order-header">
+
+                            <div class="order-info">
+                                <h2>Comanda #{{ comanda.id_comanda }}</h2>
+
+                                <p class="order-date">
+                                    <span>📅</span>
+                                    {% if comanda.data_comanda %}
+                                        {{ comanda.data_comanda|date:"d.m.Y, H:i" }}
+                                    {% else %}
+                                        Dată indisponibilă
+                                    {% endif %}
+                                </p>
+                            </div>
+
+                            <div class="order-total">
+                                <span>Total comandă</span>
+                                <strong>{{ comanda.total|floatformat:2 }} lei</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="order-products">
+
+                            <h3>Produse comandate</h3>
+
+                            {% for articol in comanda.articole_istoric %}
+
+                                <div class="order-product">
+
+                                    <div class="product-info">
+                                        <span class="product-name">
+                                            {{ articol.id_produs.denumire }}
+                                        </span>
+
+                                        <span class="product-details">
+                                            Cantitate: {{ articol.cantitate }}
+                                        </span>
+
+                                        {% if articol.id_furnizor %}
+                                            <span class="product-details">
+                                                Furnizor: {{ articol.id_furnizor.nume }}
+                                            </span>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="product-price">
+                                        {% if articol.pret_unitar != None %}
+                                            {{ articol.pret_unitar|floatformat:2 }} lei / buc.
+                                        {% else %}
+                                            Preț indisponibil
+                                        {% endif %}
+                                    </div>
+
+                                </div>
+
+                            {% empty %}
+
+                                <p class="empty-products">
+                                    Nu există produse înregistrate pentru această comandă.
+                                </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="order-footer">
+
+                            <div class="payment-info">
+                                <strong>Metoda de plată:</strong>
+
+                                {% if comanda.plati_istoric %}
+                                    {% for plata in comanda.plati_istoric %}
+                                        <span>{{ plata.metoda|default:"Nespecificată" }}</span>
+                                    {% endfor %}
+                                {% else %}
+                                    <span>Nespecificată</span>
+                                {% endif %}
+                            </div>
+
+                            <a href="{% url 'confirmare_comanda' comanda.id_comanda %}"
+                               class="details-button">
+                                Vezi detaliile comenzii
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <section class="empty-orders">
+
+                <div class="empty-icon">🛒</div>
+
+                <h2>Nu ai încă nicio comandă.</h2>
+
+                <p>
+                    Comenzile pe care le plasezi vor apărea aici.
+                    Explorează magazinul și descoperă produsele FreshMarket!
+                </p>
+
+                <a href="{% url 'lista_produse' %}" class="details-button">
+                    Explorează produsele
+                </a>
+
+            </section>
+
+        {% endif %}
+
+    </section>
+</main>
+
+{% endblock %}
