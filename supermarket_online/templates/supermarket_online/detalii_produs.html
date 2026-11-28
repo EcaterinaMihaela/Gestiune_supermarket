@@ -210,7 +210,7 @@
 
                     {% elif produs.pret_final is not None %}
                     <div class="pret-actual">
-                        {{ produs.pret_final|floatformat:2 }} lei
+                        Cel mai mic preț:  {{ produs.pret_final|floatformat:2 }} lei
                     </div>
 
                     {% else %}
@@ -258,9 +258,11 @@
                     </button>
                 </form>
 
-                {% elif produs.stoc|default:0 <= 0 %} Produs momentan indisponibil </p>
-
-                    {% else %}
+                {% elif produs.stoc|default:0 <= 0 %} 
+                <p class="indisponibil">
+                    Produs momentan indisponibil
+                </p>
+                {% else %}
 
                     <p class="indisponibil">
                         Produsul nu poate fi comandat momentan.
@@ -295,7 +297,7 @@
 
                     {% if p.pret_final is not None %}
                     <p class="pret-actual">
-                        {{ p.pret_final|floatformat:2 }} lei
+                        {{ p.pret_final|floatformat:2 }} lei 
                     </p>
                     {% else %}
                     <p class="pret-indisponibil">

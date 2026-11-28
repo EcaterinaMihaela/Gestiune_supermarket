@@ -7,7 +7,9 @@ from .models import (
     Produse,
     ImagineProdus,
     ProduseFurnizori,
-    Furnizori
+    Furnizori,
+    Promotii,
+    ProdusePromotii
 )
 
 
@@ -101,3 +103,28 @@ class ProduseFurnizoriAdmin(admin.ModelAdmin):
     )
     list_filter = ('id_furnizor',)
     search_fields = ('id_produs__denumire', 'id_furnizor__nume')
+
+
+class ProdusePromotiiInline(admin.TabularInline):
+    model = ProdusePromotii
+    extra = 1
+
+
+@admin.register(Promotii)
+class PromotiiAdmin(admin.ModelAdmin):
+    list_display = (
+        'id_promotie',
+        'denumire',
+        'procent_reducere',
+        'data_start',
+        'data_sfarsit',
+    )
+
+    list_filter = (
+        'data_start',
+        'data_sfarsit',
+    )
+
+    search_fields = ('denumire',)
+
+    inlines = [ProdusePromotiiInline]

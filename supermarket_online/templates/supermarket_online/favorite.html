@@ -82,7 +82,7 @@ Produsele tale favorite din magazinul FreshMarket.
                     {% endif %}
 
                     <div class="current-price">
-                        {{ produs.pret_final|floatformat:2 }} lei
+                        Cel mai mic preț:  {{ produs.pret_final|floatformat:2 }} lei 
                     </div>
 
                     {% else %}
@@ -114,13 +114,9 @@ Produsele tale favorite din magazinul FreshMarket.
 
                     <!-- BUTON ADAUGA IN COS -->
                     {% if produs.stoc > 0 and produs.pret_final != None %}
-                    <form method="post" action="{% url 'adauga_in_cos' produs.pk %}">
-                        {% csrf_token %}
-                        <input type="hidden" name="cantitate" value="1">
-                        <button type="submit" class="cart-button">
-                            🛒 Adaugă în coș
-                        </button>
-                    </form>
+                    <a href="{% url 'detalii_produs' produs.pk %}" class="cart-button">
+    🛒 Alege furnizorul pentru a adauga in cos
+</a>
                     {% else %}
                     <button type="button" class="cart-button disabled-button" disabled>
                         Indisponibil

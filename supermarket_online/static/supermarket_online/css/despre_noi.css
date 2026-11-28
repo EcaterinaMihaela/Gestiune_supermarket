@@ -8,12 +8,12 @@
 body {
     font-family: Arial, sans-serif;
     background: #f3f7f2;
-    color: #263b2b;
+    color: #244b35;
     line-height: 1.7;
 }
 
 .site-header {
-    background: #267a3d;
+    background: #244b35;
     padding: 18px 7%;
     display: flex;
     justify-content: space-between;
@@ -46,7 +46,7 @@ body {
 }
 
 .about-hero {
-    background: #267a3d;
+    background: #244b35;
     color: white;
     padding: 55px 25px;
     border-radius: 14px;
@@ -67,7 +67,7 @@ body {
 }
 
 .about-content h2 {
-    color: #267a3d;
+    color: #244b35;
     margin: 20px 0 10px;
 }
 
@@ -84,7 +84,7 @@ body {
     display: inline-block;
     margin-top: 30px;
     padding: 13px 25px;
-    background: #267a3d;
+    background: #244b35;
     color: white;
     text-decoration: none;
     border-radius: 7px;
@@ -92,7 +92,7 @@ body {
 }
 
 .back-button:hover {
-    background: #1d6030;
+    background: #2b5d40;
 }
 
 footer {
